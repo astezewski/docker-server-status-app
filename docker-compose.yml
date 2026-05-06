@@ -1,0 +1,18 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: monitoring_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html  
+    depends_on:
+      - pinger
+    restart: always
+
+  pinger:
+    image: astezewski/server-status-app:1.0.0
+    container_name: monitoring_worker
+    volumes:
+      - ./html:/app/html              
+    restart: always
